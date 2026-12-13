@@ -1,0 +1,93 @@
+:root {
+  --marrom: #573104;
+  --azul_escuro: #131256;
+  --vermelho: #c62828;
+  --amarelo: #f9a825;
+  --fundo: #f4f6f4;
+  --texto: #1d2420;
+  --cinza: #6b756f;
+  --raio: 14px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--fundo);
+  color: var(--texto);
+  padding-bottom: 80px;
+}
+.topo {
+  background: var(--marrom);
+  color: #fff;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 14px 18px;
+  position: sticky; top: 0; z-index: 10;
+}
+.marca { display: flex; gap: 10px; align-items: center; }
+.marca img { border-radius: 10px; background: #fff; }
+.marca h1 { margin: 0; font-size: 1.15rem; }
+.marca p { margin: 0; font-size: .8rem; opacity: .85; }
+.status { font-size: .75rem; padding: 4px 10px; border-radius: 99px; font-weight: 600; }
+.status.online { background: #c8e6c9; color: var(--azul_escuro); }
+.status.offline { background: #ffcdd2; color: var(--vermelho); }
+
+.abas { display: flex; background: #fff; border-bottom: 1px solid #dde3de; overflow-x: auto; }
+.aba {
+  flex: 1; border: 0; background: none; padding: 14px 10px; font-size: .95rem;
+  cursor: pointer; color: var(--cinza); border-bottom: 3px solid transparent; white-space: nowrap;
+}
+.aba.ativa { color: var(--marrom); border-bottom-color: var(--marrom); font-weight: 600; }
+
+main { max-width: 960px; margin: 0 auto; padding: 16px; }
+.tela { display: none; }
+.tela.ativa { display: block; }
+h2 { font-size: 1.1rem; margin: 18px 0 10px; }
+
+.cartao { background: #fff; border-radius: var(--raio); padding: 16px; box-shadow: 0 1px 4px rgba(0,0,0,.06); }
+.identificacao label { font-size: .85rem; color: var(--cinza); }
+.linha { display: flex; gap: 8px; margin-top: 6px; }
+input {
+  flex: 1; padding: 11px 12px; font-size: 1rem; border: 1px solid #c9d1cb; border-radius: 10px;
+}
+button {
+  background: var(--marrom); color: #fff; border: 0; border-radius: 10px;
+  padding: 10px 16px; font-size: .95rem; font-weight: 600; cursor: pointer;
+}
+button:hover { background: var(--azul_escuro); }
+button:disabled { background: #b8c2bb; cursor: not-allowed; }
+button.secundario { background: #fff; color: var(--vermelho); border: 1px solid var(--vermelho); }
+.saudacao { margin: 10px 0 0; font-size: .9rem; color: var(--azul_escuro); }
+
+.grade { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.refeicao { display: flex; flex-direction: column; gap: 8px; }
+.refeicao header { display: flex; justify-content: space-between; align-items: baseline; }
+.refeicao h3 { margin: 0; font-size: 1rem; }
+.data { font-size: .8rem; color: var(--cinza); }
+.refeicao ul { margin: 0; padding-left: 18px; font-size: .9rem; line-height: 1.6; }
+.selo { font-size: .7rem; background: #fff3e0; color: #e65100; padding: 1px 6px; border-radius: 6px; margin-left: 4px; }
+.barra { height: 8px; background: #e7ece8; border-radius: 99px; overflow: hidden; }
+.barra span { display: block; height: 100%; background: var(--marrom); }
+.barra.baixa span { background: var(--amarelo); }
+.vagas { font-size: .8rem; color: var(--cinza); }
+.obs { font-size: .8rem; background: #e8f5e9; padding: 6px 8px; border-radius: 8px; }
+
+.reserva { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 10px; }
+.etiqueta { font-size: .72rem; font-weight: 700; padding: 3px 8px; border-radius: 6px; }
+.etiqueta.RESERVADA { background: #e3f2fd; color: #1565c0; }
+.etiqueta.CONSUMIDA { background: #e8f5e9; color: var(--azul_escuro); }
+.etiqueta.CANCELADA { background: #ffebee; color: var(--vermelho); }
+
+.tabela-wrap { overflow-x: auto; background: #fff; border-radius: var(--raio); }
+table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #eef1ef; }
+th { background: #f0f4f1; font-size: .8rem; text-transform: uppercase; color: var(--cinza); }
+
+.aviso {
+  position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%) translateY(120px);
+  background: var(--texto); color: #fff; padding: 12px 18px; border-radius: 12px;
+  transition: transform .3s; max-width: 90vw; z-index: 20;
+}
+.aviso.mostrar { transform: translateX(-50%) translateY(0); }
+.aviso.erro { background: var(--vermelho); }
+.instalar { position: fixed; right: 16px; bottom: 16px; box-shadow: 0 4px 12px rgba(0,0,0,.2); }
+.carregando, .dica { color: var(--cinza); }

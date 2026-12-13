@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Refeitório IFS · Tobias Barreto</title>
+  <meta name="description" content="Cardápio e reservas do refeitório do IFS Campus Tobias Barreto">
+
+  <!-- PWA: manifesto, cor da barra e ícone para iOS -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#1b7a3e">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="icon" href="icons/icon-192.png">
+
+  <link rel="stylesheet" href="./css/estilo.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="marca">
+      <img src="icons/icon-192.png" alt="" width="40" height="40">
+      <div>
+        <h1>Refeitório IFS</h1>
+        <p>Campus Tobias Barreto</p>
+      </div>
+    </div>
+    <span id="status-rede" class="status online">online</span>
+  </header>
+
+  <nav class="abas" role="tablist">
+    <button class="aba ativa" data-tela="tela-cardapio" role="tab">🍽️ Cardápio</button>
+    <button class="aba" data-tela="tela-reservas" role="tab">🎟️ Minhas reservas</button>
+    <button class="aba" data-tela="tela-painel" role="tab">📊 Gestão</button>
+  </nav>
+
+  <main>
+    <!-- Identificação do aluno (fica salva no localStorage = banco chave-valor) -->
+    <section class="cartao identificacao">
+      <form id="form-matricula">
+        <label for="matricula">Sua matrícula</label>
+        <div class="linha">
+          <input id="matricula" inputmode="numeric" pattern="\d{10,12}" maxlength="12"
+                 placeholder="ex.: 2026101001" required>
+          <button type="submit">Entrar</button>
+        </div>
+      </form>
+      <p id="saudacao" class="saudacao"></p>
+    </section>
+
+    <section id="tela-cardapio" class="tela ativa">
+      <h2>Próximas refeições</h2>
+      <div id="lista-cardapios" class="grade"><p class="carregando">Carregando…</p></div>
+    </section>
+
+    <section id="tela-reservas" class="tela">
+      <h2>Minhas reservas</h2>
+      <div id="lista-reservas"><p class="dica">Informe sua matrícula acima.</p></div>
+    </section>
+
+    <section id="tela-painel" class="tela">
+      <h2>Painel da gestão</h2>
+      <div class="tabela-wrap">
+        <table>
+          <thead>
+            <tr><th>Data</th><th>Refeição</th><th>Vagas</th><th>Reservadas</th><th>Consumidas</th><th>Canceladas</th></tr>
+          </thead>
+          <tbody id="corpo-painel"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div id="aviso" class="aviso" role="status" aria-live="polite"></div>
+  <button id="btn-instalar" class="instalar" hidden>📲 Instalar app</button>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
