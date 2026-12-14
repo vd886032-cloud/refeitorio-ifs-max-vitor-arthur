@@ -2,7 +2,7 @@
 // Refeitório IFS — lógica do front-end
 // Conversa com a API PHP usando fetch() e JSON.
 // =====================================================================
-const API = 'api';
+const API = 'https://refeitorio-ifs-max-vitor-arthur.ethiodeploy.app/api';
 const TIPOS = { ALMOCO: 'Almoço', JANTAR: 'Jantar' };
 const CATEGORIAS = {
   PRATO_PRINCIPAL: 'Prato', ACOMPANHAMENTO: 'Acomp.', SALADA: 'Salada',
@@ -38,8 +38,7 @@ function avisar(msg, erro = false) {
 // MODO DEMONSTRAÇÃO: o GitHub Pages não roda PHP nem MySQL.
 // Lá, o app lê os arquivos JSON da pasta demo/ (gerados a partir da sua API)
 // e não permite reservar. Para testar localmente: http://localhost/refeitorio/?demo
-const DEMO = location.hostname.endsWith('github.io') ||
-             new URLSearchParams(location.search).has('demo');
+const DEMO = new URLSearchParams(location.search).has('demo');
 
 async function api(caminho, opcoes = {}) {
   if (DEMO) return apiDemo(caminho, opcoes);
