@@ -1,12 +1,17 @@
 <?php
 declare(strict_types=1);
 
-// Permitir comunicação com o GitHub Pages
-$origemPermitida = 'https://vd886032-cloud.github.io';
+// Origens autorizadas do GitHub Pages
+$origensPermitidas = [
+    'https://vd886032-cloud.github.io',
+    'https://goes0107.github.io',
+    'https://arthurs123.github.io'
+];
 
-if (isset($_SERVER['HTTP_ORIGIN']) &&
-    $_SERVER['HTTP_ORIGIN'] === $origemPermitida) {
-    header("Access-Control-Allow-Origin: $origemPermitida");
+$origem = $_SERVER['HTTP_ORIGIN'] ?? '';
+
+if (in_array($origem, $origensPermitidas, true)) {
+    header("Access-Control-Allow-Origin: $origem");
     header('Vary: Origin');
 }
 
