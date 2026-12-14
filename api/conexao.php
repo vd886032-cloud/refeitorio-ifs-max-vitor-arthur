@@ -1,6 +1,23 @@
 <?php
 declare(strict_types=1);
 
+// Permitir comunicação com o GitHub Pages
+$origemPermitida = 'https://vd886032-cloud.github.io';
+
+if (isset($_SERVER['HTTP_ORIGIN']) &&
+    $_SERVER['HTTP_ORIGIN'] === $origemPermitida) {
+    header("Access-Control-Allow-Origin: $origemPermitida");
+    header('Vary: Origin');
+}
+
+header('Access-Control-Allow-Methods: GET, POST, OPTIONS');
+header('Access-Control-Allow-Headers: Content-Type');
+
+if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
+    http_response_code(204);
+    exit;
+}
+
 // Conexão com MySQL usando PDO.
 // XAMPP: utiliza as constantes locais.
 // EthioDeploy: utiliza a variável DATABASE_URL.
